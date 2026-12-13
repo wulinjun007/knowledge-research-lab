@@ -1,0 +1,123 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>本地试跑记录｜研习室</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="reading.css"></head><body><a class="skip" href="#article">跳至正文</a><header class="topbar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>研习室</span></a><nav aria-label="主导航"><a href="index.html#case">研究示例</a><a href="index.html#workflow">工作流</a><a href="index.html#practice">开始练习</a><a href="index.html#review">判断与复核</a></nav><a class="top-action" href="index.html">返回首页 ↗</a></header><main class="reading-wrap"><div class="reading-intro"><a href="index.html">← 返回工作台</a><p>研习室 / 本地试跑记录</p></div><div class="reading-grid"><aside class="reading-toc" aria-label="本文目录"><b>本文目录</b><ul><li><a href="#实际结果">实际结果</a></li><li><a href="#复现本次单模型基线">复现本次单模型基线</a></li><li><a href="#复现-smolagents-的受限试跑">复现 smolagents 的受限试跑</a></li></ul><a href="index.html">返回工作台 ↗</a></aside><article class="reading-content" id="article"><h1
+id="研究与教学工作流本地试跑记录">研究与教学工作流：本地试跑记录</h1>
+<p>记录日期：2026-12-13（北京时间）。统一样题：以 Xbox Accessibility
+Guidelines 101 的公开原文为依据，制作供游戏 UX
+新成员使用的中文知识卡和一道附答案练习。原始材料来自 <a
+href="https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/101">Microsoft
+XAG 101：Text display</a>
+的字体样式部分。试验中使用的是预先摘取的三条原文，不是项目自动在线检索出的资料。</p>
+<h2 id="实际结果">实际结果</h2>
+<table>
+<thead>
+<tr>
+<th>测试</th>
+<th>版本和环境</th>
+<th>实际结果</th>
+<th>证据等级</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单模型基线</td>
+<td>本机 Ollama，已有 <code>qwen3:4b</code>，Python 3.12；输出上限 500
+tokens</td>
+<td>80.1
+秒返回。内容停留在翻译和任务分析，截断前没有完整知识卡和参考答案。按样题交付标准，<strong>未通过</strong>。未使用付费接口。</td>
+<td>本次实测，失败</td>
+</tr>
+<tr>
+<td><a
+href="https://github.com/huggingface/smolagents">smolagents</a></td>
+<td>Git commit
+<code>cc4678498680a31d22755137c40b4d62e78c2ff1</code>；独立 Python 3.12
+虚拟环境；同一本地 <code>qwen3:4b</code></td>
+<td>成功安装依赖并启动
+<code>ToolCallingAgent</code>；第一步等待模型返回期间约 70.59
+秒后，为结束试跑而人工中断。未观察到工具调用、知识卡或答案。中断不等于模型超时，也不证明框架无法完成。</td>
+<td>实测受限，未完成</td>
+</tr>
+<tr>
+<td><a href="https://github.com/assafelovic/gpt-researcher">GPT
+Researcher</a></td>
+<td>浅克隆 commit
+<code>38bfe6814ef48dd9b8787b5f851a3c18236848ef</code></td>
+<td>已核对官方 README；默认示例涉及
+OpenAI、Tavily，并列有自定义兼容端点设置。没有安装依赖或运行样题；本地模型检索、交接与恢复均未验证。</td>
+<td>源码或文档可见，未实测业务流程</td>
+</tr>
+<tr>
+<td><a href="https://github.com/THU-MAIC/OpenMAIC">OpenMAIC</a></td>
+<td>远端 HEAD
+<code>7bb9782af9cfac8481d967d2140d5b81f53b9cbf</code>；官方 README
+预检</td>
+<td><code>git ls-remote</code> 成功；浅克隆在等待约 3
+分钟后人工中止，未完成，不是检出该版本的证明。官方 README 要求 Node.js ≥
+22.19、pnpm ≥ 10、PostgreSQL；本机报告 Node 22.12、pnpm 9，Docker
+服务未运行。未启动应用、未调用模型。</td>
+<td>文档可见，前置条件不满足</td>
+</tr>
+</tbody>
+</table>
+<p>测试期间本机有其他任务并行调用模型，以上耗时包含可能的排队和模型服务负载，不能用于比较工具性能。实验没有验证远程模型、多个智能体交接、超时恢复、人工退回或副作用去重；也没有进行真实学习者评测。</p>
+<h2 id="复现本次单模型基线">复现本次单模型基线</h2>
+<p>以下命令假定本机已有 <code>qwen3:4b</code> 且 Ollama
+已运行；不会下载模型。根据实际情况核对端口。它将三条公开原文摘录直接交给模型，属于生成基线，不是自动研究流程。</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3.12</span> <span class="at">-</span> <span class="op">&lt;&lt;&#39;PY&#39;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="st">import json, time, urllib.request</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="st">url = &#39;https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/101&#39;</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="st">source = (&#39;Include at least one sans serif type-face option. &#39;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="st">          &#39;If stylistic fonts are used (for example, blood dripping off font), provide a non-stylized font option. &#39;</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="st">          &#39;Ensure that all fonts include complete character sets for all supported languages.&#39;)</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="st">task = &#39;依据下面的 XAG 101 原文，给游戏 UX 新成员制作一张中文知识卡和一道有参考答案的练习。仅能依据所给材料，不要添加未经证实的阈值，标明来源。&#39;</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="st">body = {&#39;model&#39;: &#39;qwen3:4b&#39;, &#39;stream&#39;: False, &#39;think&#39;: False,</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="st">        &#39;options&#39;: {&#39;num_predict&#39;: 500},</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="st">        &#39;messages&#39;: [{&#39;role&#39;: &#39;user&#39;, &#39;content&#39;: task + &#39;\n&#39; + source + &#39;\n&#39; + url}]}</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="st">request = urllib.request.Request(&#39;http://127.0.0.1:11434/api/chat&#39;,</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="st">    data=json.dumps(body, ensure_ascii=False).encode(),</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="st">    headers={&#39;Content-Type&#39;: &#39;application/json&#39;})</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="st">start = time.monotonic()</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="st">with urllib.request.urlopen(request, timeout=180) as response:</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="st">    result = json.load(response)</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="st">print(&#39;elapsed_seconds=&#39;, round(time.monotonic() - start, 2))</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="st">print(&#39;model=&#39;, result.get(&#39;model&#39;))</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="st">print(result.get(&#39;message&#39;, {}).get(&#39;content&#39;, &#39;&#39;))</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="op">PY</span></span></code></pre></div>
+<p>**通过条件：**出现一张包含可回查来源的知识卡、一题与材料相关的练习和参考答案，且没有把摘录之外的数值或要求冒充
+XAG 规定。应人工核对原文。模型输出及耗时会变化。</p>
+<h2 id="复现-smolagents-的受限试跑">复现 smolagents 的受限试跑</h2>
+<p>在独立目录执行下列命令；安装软件包需要联网。它连接本机
+Ollama，不调用远程推理服务。克隆版本固定为本次核对的
+commit；不保证未来依赖或模型版本得到相同结果。</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/huggingface/smolagents.git smolagents-xag-trial</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> smolagents-xag-trial</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout cc4678498680a31d22755137c40b4d62e78c2ff1</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python3.12</span> <span class="at">-m</span> venv .venv</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/pip</span> install <span class="st">&#39;smolagents[openai]&#39;</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/pip</span> install <span class="at">--no-deps</span> <span class="at">-e</span> .</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/python</span> <span class="at">-</span> <span class="op">&lt;&lt;&#39;PY&#39;</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="st">import time</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="st">from smolagents import OpenAIModel, ToolCallingAgent, tool</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="st">@tool</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="st">def source_card() -&gt; str:</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="st">    &quot;&quot;&quot;Returns the fixed, publicly available Microsoft XAG 101 source excerpt.&quot;&quot;&quot;</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="st">    return (&#39;https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/101\n&#39;</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="st">            &#39;Include at least one sans serif type-face option. &#39;</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="st">            &#39;If stylistic fonts are used (for example, blood dripping off font), provide a non-stylized font option. &#39;</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="st">            &#39;Ensure that all fonts include complete character sets for all supported languages.&#39;)</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="st">start = time.monotonic()</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="st">model = OpenAIModel(model_id=&#39;qwen3:4b&#39;, api_base=&#39;http://127.0.0.1:11434/v1&#39;,</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="st">    api_key=&#39;ollama&#39;, max_tokens=500, extra_body={&#39;think&#39;: False},</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="st">    client_kwargs={&#39;timeout&#39;: 120.0})</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="st">agent = ToolCallingAgent(tools=[source_card], model=model, max_steps=2, verbosity_level=2)</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="st">answer = agent.run(&#39;调用 source_card，依据 XAG 101 原文为游戏 UX 新成员制作一张中文知识卡和一道有参考答案的练习。仅能依据所给材料，不要添加未经证实的阈值，标明来源。&#39;)</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="st">print(&#39;ANSWER=&#39;, answer)</span></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="st">print(&#39;ELAPSED_SECONDS=&#39;, round(time.monotonic() - start, 2))</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="op">PY</span></span></code></pre></div>
+<p>**通过条件：**日志显示 <code>source_card</code>
+被调用，最终回答同时包含可核查的知识卡、练习、参考答案和出处。此条件本次没有达到；单一工具调用也不能证明多智能体交接或恢复能力。</p>
+</article></div></main><footer><div class="wrap"><div><b>研习室</b><p>从证据出发，让知识成为行动。</p></div><a href="index.html">返回首页 ↑</a></div></footer></body></html>
