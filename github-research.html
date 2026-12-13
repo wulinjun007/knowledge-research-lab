@@ -1,5 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GitHub 工作流研究｜研习室</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="reading.css"></head><body><a class="skip" href="#article">跳至正文</a><header class="topbar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>研习室</span></a><nav aria-label="主导航"><a href="index.html#case">研究示例</a><a href="index.html#workflow">工作流</a><a href="index.html#practice">开始练习</a><a href="index.html#review">判断与复核</a></nav><a class="top-action" href="index.html">返回首页 ↗</a></header><main class="reading-wrap"><div class="reading-intro"><a href="index.html">← 返回工作台</a><p>研习室 / GitHub 工作流研究</p></div><div class="reading-grid"><aside class="reading-toc" aria-label="本文目录"><b>本文目录</b><ul><li><a href="#搜索记录与评分边界">搜索记录与评分边界</a></li><li><a href="#20-个候选的四维初筛总表">20 个候选的四维初筛总表</a></li><li><a href="#逐项机制版本和试跑入口">逐项机制、版本和试跑入口</a></li><li><a href="#本机试验及三条路径">本机试验及三条路径</a></li><li><a href="#补充-12-项完整候选及综合顺序">补充 12
-项：完整候选及综合顺序</a></li></ul><a href="index.html">返回工作台 ↗</a></aside><article class="reading-content" id="article"><h1
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GitHub 工作流研究｜研习室</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="reading.css"></head><body><a class="skip" href="#article">跳至正文</a><header class="topbar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>研习室</span></a><nav aria-label="主导航"><a href="index.html#case">研究示例</a><a href="index.html#workflow">工作流</a><a href="index.html#practice">开始练习</a><a href="index.html#review">判断与复核</a></nav><a class="top-action" href="index.html">返回首页 ↗</a></header><main class="reading-wrap"><div class="reading-intro"><a href="index.html">← 返回工作台</a><p>研习室 / GitHub 工作流研究</p></div><div class="reading-grid"><aside class="reading-toc" aria-label="本文目录"><b>本文目录</b><ul><li><a href="#搜索记录与评分边界">搜索记录与评分边界</a></li><li><a href="#20-个候选的四维初筛总表">20 个候选的四维初筛总表</a></li><li><a href="#逐项机制版本和试跑入口">逐项机制、版本和试跑入口</a></li><li><a href="#本机试验及三条路径">本机试验及三条路径</a></li></ul><a href="index.html">返回工作台 ↗</a></aside><article class="reading-content" id="article"><h1
 id="知识库行业研究与实操课程github-工作流初筛">知识库、行业研究与实操课程：GitHub
 工作流初筛</h1>
 <p>检索日期：2026-12-13。本文是<strong>文档初筛，不是安装测评</strong>。以一个统一样题比较：给出三条虚构的学习者访谈/练习记录，产出带原文定位的研究发现、待验证问题和一节练习课；通过条件为数字不变、每条事实可追溯、没有把相关性说成因果，并能由人退回修改。</p>
@@ -366,7 +365,22 @@ HEAD：<code>7bb9782af9cf</code>。本地服务启动入口（需 Node/pnpm
 与模型配置）：</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/THU-MAIC/OpenMAIC.git <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> OpenMAIC <span class="kw">&amp;&amp;</span> <span class="ex">pnpm</span> install <span class="kw">&amp;&amp;</span> <span class="ex">pnpm</span> dev</span></code></pre></div>
 <p>在本地页面输入统一样题，生成一页讲解及两道题，核对题目是否来自输入；再编辑一题并检查刷新后是否保留。模型切换不等于多模型自动协作。<strong>状态：文档可见，未实测。</strong></p>
-<h3 id="2-openmaic-project项目式学习工作台">2.
+<h3 id="2-bisheng知识库与任务编排">2. Bisheng：知识库与任务编排</h3>
+<p><strong>机制示意：</strong>
+<code>导入资料 → 知识空间 → 规划任务 → 子 Agent 分工 → 汇总检查</code>。</p>
+<p><a
+href="https://github.com/dataelement/bisheng/blob/main/README.md">官方
+README</a>描述知识空间、任务规划与子 Agent
+并行、工作流和平台模型管理；提供<a
+href="https://github.com/dataelement/bisheng/blob/main/docs/images/readme/knowledge-space.png">知识空间界面图</a>，这是仓库展示图而非本机截图。核验
+HEAD
+<code>9c013fe4622d</code>，Apache-2.0。平台自托管；推理随配置的模型端点变化，混用本机/云端是否可按任务自动路由尚待核查。存储、断点续跑及任务交接需验证。</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/dataelement/bisheng.git</span></code></pre></div>
+<p><strong>试跑动作：</strong> 按 README
+部署和配置后，导入统一样题，建立知识空间并发起研究任务；检查任务列表、各子任务产出和出处。<strong>通过条件：</strong>
+能定位到三条原始样本并检查各任务状态；故障恢复另测。<strong>状态：</strong>
+官方文档可见，部署和试跑未完成。</p>
+<h3 id="3-openmaic-project项目式学习工作台">3.
 OpenMAIC-Project：项目式学习工作台</h3>
 <p><code>学习目标 → 规划角色和里程碑 → 各角色工作区 → 文件与终端 → 人工检查</code></p>
 <p><a
@@ -375,19 +389,47 @@ Electron 桌面客户端、规划器、多角色会话、tmux 与 Docker
 沙箱；推理位置取决于配置的模型端点。文件所在目录、不同角色使用模型与重试行为要在运行时核对。核验版本：未取得精确
 SHA。以下只完成源码获取与依赖安装；后续按 README 启动并完成模型和 Docker
 设置：</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/THU-MAIC/OpenMAIC-Project.git <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> OpenMAIC-Project <span class="kw">&amp;&amp;</span> <span class="ex">npm</span> install</span></code></pre></div>
+<div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/THU-MAIC/OpenMAIC-Project.git <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> OpenMAIC-Project <span class="kw">&amp;&amp;</span> <span class="ex">npm</span> install</span></code></pre></div>
 <p>把统一样题作为简报，检查规划角色、各角色输出文件和人工编辑能否被看见。<strong>状态：文档可见，未实测。</strong></p>
-<h3 id="3-gpt-researcher拆解研究并带引用汇总">3. GPT
+<h3 id="4-gpt-researcher拆解研究并带引用汇总">4. GPT
 Researcher：拆解研究并带引用汇总</h3>
 <p><code>研究问题 → 规划子问题 → 多路检索/摘要 → 来源整理 → 报告</code></p>
 <p><a
 href="https://github.com/assafelovic/gpt-researcher">README</a>介绍
 planner 和 execution agents、来源追踪、汇总发布；<a
 href="https://github.com/assafelovic/gpt-researcher/releases">版本说明</a>列出研究进度事件和多智能体相关修复。运行在本机服务，实际推理与检索位置取决于配置；恢复、精确数据位置待核。本次浅克隆版本：<code>38bfe6814ef48dd9b8787b5f851a3c18236848ef</code>；未安装依赖或运行样题。</p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/assafelovic/gpt-researcher.git <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> gpt-researcher <span class="kw">&amp;&amp;</span> <span class="ex">python3</span> <span class="at">-m</span> pip install <span class="at">-r</span> requirements.txt</span></code></pre></div>
+<div class="sourceCode" id="cb4"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/assafelovic/gpt-researcher.git <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> gpt-researcher <span class="kw">&amp;&amp;</span> <span class="ex">python3</span> <span class="at">-m</span> pip install <span class="at">-r</span> requirements.txt</span></code></pre></div>
 <p>按 README
 配置模型、搜索源并启动服务，输入统一样题；逐一打开报告引用，核对是否真正支持对应结论。<strong>状态：文档可见；仅安装入口，未实测运行。</strong></p>
-<h3 id="4-ragflow资料解析知识检索与引用">4.
+<h3 id="5-dify可视化-rag-与研究流程">5. Dify：可视化 RAG 与研究流程</h3>
+<p><strong>机制示意：</strong>
+<code>材料输入 → 文档解析 → 检索 → 模型节点 → 报告与审核</code>。</p>
+<p><a href="https://github.com/langgenius/dify/blob/main/README.md">官方
+README</a>列出
+Workflow、RAG、模型管理和可观察性，并说明自托管和兼容模型提供商。核验
+HEAD <code>1e17da8bd1b4</code>；其许可证基于 Apache 2.0
+但有附加条件，商业用途需阅读<a
+href="https://github.com/langgenius/dify/blob/main/LICENSE">原许可证</a>。本机平台可以连接自托管或云模型；原始数据存储位置、是否外发和检查点行为取决于部署与配置。</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/langgenius/dify.git</span></code></pre></div>
+<p><strong>试跑动作：</strong> 按 README 配置 Docker
+和模型，上传样题，连接检索与回答节点。<strong>通过条件：</strong>
+在运行结果查看每步状态，报告指出原文来源并能人工对照；失败重跑和避免重复执行需另测。<strong>状态：</strong>
+官方文档可见，未实测。</p>
+<h3 id="6-surfsense本地资料与研究助手">6.
+SurfSense：本地资料与研究助手</h3>
+<p><strong>机制示意：</strong>
+<code>导入本机资料 → 本地索引 → 本地或远端模型 → 检索/编辑 → 研究笔记</code>。</p>
+<p><a
+href="https://github.com/MODSetter/SurfSense/blob/main/README.md">官方
+README</a>描述桌面应用、本地索引以及可选本地或远端模型；外部网页检索和远端推理是否外发取决于设置。核验
+HEAD <code>5d9e1294f59d</code>，README 标示
+Apache-2.0。自动多代理交接、持久执行和原始文件副本位置待核。</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/MODSetter/SurfSense.git</span></code></pre></div>
+<p><strong>试跑动作：</strong> 根据 README 选择桌面版安装，将样题加入
+Sources，要求引用原始句子生成结论。<strong>通过条件：</strong>
+在本地索引中找到各条来源、能从回答回到材料；恢复另测。<strong>状态：</strong>
+官方文档可见，未安装或实测。</p>
+<h3 id="7-ragflow资料解析知识检索与引用">7.
 RAGFlow：资料解析、知识检索与引用</h3>
 <p><code>导入资料 → 解析切块 → 建立数据集 → 检索节点 → 引用回答</code></p>
 <p><a
@@ -395,22 +437,50 @@ href="https://github.com/infiniflow/ragflow/blob/main/docs/guides/agent/workflow
 href="https://github.com/infiniflow/ragflow/blob/main/docs/guides/agent/agent_workflow/basic_component.md">Agent
 文档</a>展示组件编排、检索与引用开关。服务可自托管；实际模型和资料去向取决于模型配置，容器数据与异常恢复应部署后核查。核验
 HEAD：<code>c33cf3d74134</code>。</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/infiniflow/ragflow.git</span></code></pre></div>
+<div class="sourceCode" id="cb7"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/infiniflow/ragflow.git</span></code></pre></div>
 <p>按仓库 README 的 Docker 安装步骤启动后，上传样题，创建
 Dataset，向其提问并点开原文引用；先确认 Docker
 和机器资源满足要求。<strong>状态：文档可见，未实测。</strong></p>
-<h3 id="5-open-notebook个人研究资料本">5. Open
+<h3 id="8-langflow图形化智能体编排">8. Langflow：图形化智能体编排</h3>
+<p><strong>机制示意：</strong>
+<code>资料组件 → 检索组件 → 多 Agent 工作流 → 输出组件</code>。</p>
+<p><a
+href="https://github.com/langflow-ai/langflow/blob/main/README.md">官方
+README</a>描述可视化工作流、多智能体编排与检索，并列出自托管方式。核验
+HEAD <code>cd11f7127294</code>，README 标示
+MIT。它是开发平台，模型既可由自托管端点提供，也可由所选供应商提供；具体组件兼容、本地/远端交接、存储与恢复待按部署核验。</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/langflow-ai/langflow.git</span></code></pre></div>
+<p><strong>试跑动作：</strong> 按 README
+启动后，搭建“导入资料—检索—生成结论”图并输入样题。<strong>通过条件：</strong>
+看到节点执行过程，能追踪回答使用的材料；跨模型与中断恢复需另测。<strong>状态：</strong>
+文档可见，未实测。</p>
+<h3 id="9-open-notebook个人研究资料本">9. Open
 Notebook：个人研究资料本</h3>
 <p><code>导入 PDF/网页等 → 建立笔记本 → 提问 → 引用原资料 → 留存笔记</code></p>
 <p><a
 href="https://github.com/lfnovo/open-notebook/blob/main/docs/0-START-HERE/index.md">开始说明</a>列出多模态来源、带引用问答和选择
 Ollama、远端模型；自托管不自动意味着所有模型调用均离线。保存位置、Docker
 卷与模型配置需逐项检查。版本：主分支，精确 SHA 未取得。</p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/lfnovo/open-notebook.git <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> open-notebook <span class="kw">&amp;&amp;</span> <span class="ex">docker</span> compose up <span class="at">-d</span></span></code></pre></div>
+<div class="sourceCode" id="cb9"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/lfnovo/open-notebook.git <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> open-notebook <span class="kw">&amp;&amp;</span> <span class="ex">docker</span> compose up <span class="at">-d</span></span></code></pre></div>
 <p>按 README 先检查 compose
 与配置，导入样题，要求给两条有来源的结论；打开引用检查是否与原句一致。<strong>状态：文档可见，Docker
 未启动，未实测。</strong></p>
-<h3 id="6-open-deep-research研究代理开发框架">6. Open Deep
+<h3 id="10-onyx多来源知识检索">10. Onyx：多来源知识检索</h3>
+<p><strong>机制示意：</strong>
+<code>知识连接器 → 索引及权限 → 检索代理 → 文档依据 → 回答</code>。</p>
+<p><a
+href="https://github.com/onyx-dot-app/onyx/blob/main/README.md">官方
+README</a>介绍多来源索引、Agentic RAG、定制代理，以及
+Ollama、vLLM、OpenAI 等可选模型。核验 HEAD
+<code>16f0473d8496</code>；README 标示
+MIT，具体发行包仍应查许可。自托管时推理不一定本地，取决于所选模型；索引及原始资料持久化、异常恢复需实测。</p>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/onyx-dot-app/onyx.git</span></code></pre></div>
+<p><strong>试跑动作：</strong> 完成 README
+的自托管设置后导入样题，问出两条发现。<strong>通过条件：</strong>
+能打开原始文档、核对回答和权限；多智能体交接与故障恢复未测。<strong>状态：</strong>
+官方文档可见，未实测。</p>
+<h3 id="11-open-deep-research研究代理开发框架">11. Open Deep
 Research：研究代理开发框架</h3>
 <p><code>问题 → 研究代理拆题 → 检索 → 汇总 → 带来源的研究结果</code></p>
 <p><a
@@ -418,10 +488,25 @@ href="https://github.com/langchain-ai/open_deep_research">README</a>提供本地
 Ollama 设置说明和 LangGraph
 开发入口；图的持久化与回放取决于部署配置，不能将框架能力直接归于该项目当前默认设置。版本：主分支，精确
 SHA 未取得。</p>
-<div class="sourceCode" id="cb6"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/langchain-ai/open_deep_research.git <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> open_deep_research <span class="kw">&amp;&amp;</span> <span class="ex">uv</span> sync</span></code></pre></div>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/langchain-ai/open_deep_research.git <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> open_deep_research <span class="kw">&amp;&amp;</span> <span class="ex">uv</span> sync</span></code></pre></div>
 <p>根据 README 设置模型与搜索服务，启动其 LangGraph
 开发服务，输入统一样题，检查步骤轨迹和来源是否可审；模型服务与外部检索依配置而定。<strong>状态：文档可见，未实测。</strong></p>
-<h3 id="7-anythingllm本地工作区与知识库">7.
+<h3 id="12-lightrag知识图谱辅助检索">12. LightRAG：知识图谱辅助检索</h3>
+<p><strong>机制示意：</strong>
+<code>文档 → 实体与关系抽取 → 图索引 → 检索 → 原文引用</code>。</p>
+<p><a href="https://github.com/HKUDS/LightRAG/blob/main/README.md">官方
+README</a>描述知识图检索、WebUI、引用功能，以及 Langfuse 追踪集成。核验
+HEAD
+<code>25f5dcaeeb34</code>。文档说明可配置本地存储及模型，也可使用远程模型；原文数据、图数据库和模型流向依配置而变。安装前注意
+README 对默认网络监听和认证设置的说明。恢复和任务去重未实测。</p>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/HKUDS/LightRAG.git</span></code></pre></div>
+<p><strong>试跑动作：</strong> 按 README
+配置模型并部署，将样题插入索引后查询。<strong>通过条件：</strong>
+返回信息可回溯到原始材料，图中关系不应被误认为已验证因果。<strong>状态：</strong>
+官方文档可见，未实测。</p>
+<h3 id="13-anythingllm本地工作区与知识库">13.
 AnythingLLM：本地工作区与知识库</h3>
 <p><code>本机文档 → 工作区 → 选择模型 → 检索问答/Agent → 回答与引用</code></p>
 <p><a
@@ -431,18 +516,119 @@ href="https://github.com/Mintplex-Labs/anythingllm-docs/blob/main/pages/setup/ll
 Agent
 专属配置。云模型请求仍会离开本机；手动选择模型不等于多模型协作。核验
 HEAD：<code>53ac2230e3c7</code>。源码入口：</p>
-<div class="sourceCode" id="cb7"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/Mintplex-Labs/anything-llm.git</span></code></pre></div>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/Mintplex-Labs/anything-llm.git</span></code></pre></div>
 <p>更适合普通用户的桌面安装包和步骤请按官方
 README；建立工作区、加入样题、提问并点击出处核查。<strong>状态：文档可见，未实测。</strong></p>
-<h3 id="8-storm有来源的研究文章">8. STORM：有来源的研究文章</h3>
+<h3 id="14-n8n自动化串联与人工审批">14. n8n：自动化串联与人工审批</h3>
+<p><strong>机制示意：</strong>
+<code>手动或定时触发 → 资料获取 → 模型处理 → 人工审批 → 保存产物</code>。</p>
+<p><a href="https://github.com/n8n-io/n8n/blob/master/README.md">官方
+README</a>说明可视化流程、自托管、模型接入和人工审批；核验 HEAD
+<code>62f9362faa80</code>。<a
+href="https://github.com/n8n-io/n8n/blob/master/LICENSE.md">许可</a>为
+Sustainable Use License 等公平代码许可，不应简单称作 OSI
+开源。连接本地端点或远端模型取决于节点和部署；执行历史存储及失败后重跑的重复副作用需具体测试。</p>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/n8n-io/n8n.git</span></code></pre></div>
+<p><strong>试跑动作：</strong>
+启动实例后按样题搭建手动触发、模型处理和审核节点。<strong>通过条件：</strong>
+可以看到一次执行及人工审批状态；模拟重试并确认无重复写入是独立验收项。<strong>状态：</strong>
+官方文档可见，未实测。</p>
+<h3 id="15-langgraph持久执行与人工中断底座">15.
+LangGraph：持久执行与人工中断底座</h3>
+<p><strong>机制示意：</strong>
+<code>研究状态 → 代理节点 → 检查点 → 人工暂停/反馈 → 恢复节点</code>。</p>
+<p><a
+href="https://github.com/langchain-ai/langgraph/blob/main/README.md">官方
+README</a>和<a
+href="https://docs.langchain.com/oss/python/langgraph/durable-execution">持久执行文档</a>描述状态、checkpoint
+和人工介入。核验 HEAD <code>288f4046d72b</code>，README 标示
+MIT。它是框架不是现成研究客户端；模型和存储均由集成及 checkpointer
+决定。<a
+href="https://github.com/langchain-ai/docs/blob/main/src/oss/langgraph/functional-api.mdx">官方函数式
+API 文档</a>提醒恢复受序列化、确定性与幂等性影响，不能仅靠 checkpoint
+宣称无重复。</p>
+<div class="sourceCode" id="cb15"><pre
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/langchain-ai/langgraph.git</span></code></pre></div>
+<p><strong>试跑动作：</strong>
+参照官方示例实现两个节点与人工中断，将样题保存为状态，恢复后写出结论。<strong>通过条件：</strong>
+复核恢复前状态、标识和已完成副作用；需自行编程。<strong>状态：</strong>
+文档可见，未实测。</p>
+<h3 id="16-flowise可视化代理流程">16. Flowise：可视化代理流程</h3>
+<p><strong>机制示意：</strong>
+<code>输入资料 → 配置模型与工具 → 流程节点 → 结果检查</code>。</p>
+<p><a
+href="https://github.com/FlowiseAI/Flowise/blob/main/README.md">官方
+README</a>介绍图形化 Agent 构建及 Docker；仓库提供<a
+href="https://github.com/FlowiseAI/Flowise/blob/main/images/flowise_agentflow.gif">官方流程演示动图</a>，不是本机截图。核验
+HEAD
+<code>9291856d1ea4</code>。模型供应商、数据持久化和断点恢复取决于部署及具体节点，须逐项验证；README
+标示 Apache 2.0，亦须查看适用组件许可。</p>
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/FlowiseAI/Flowise.git</span></code></pre></div>
+<p><strong>试跑动作：</strong> 按 README
+启动后建立材料检索与回答流程，用样题生成带出处的结论。<strong>通过条件：</strong>
+可观察流程各步骤并回到原文；自动选模型与恢复尚待验证。<strong>状态：</strong>
+官方资料可见，未实测。</p>
+<h3 id="17-open-webui模型与知识的本地入口">17. Open
+WebUI：模型与知识的本地入口</h3>
+<p><strong>机制示意：</strong>
+<code>浏览器工作区 → 选本地 Ollama 或远端 API → 知识问答 → 检查回答</code>。</p>
+<p><a
+href="https://github.com/open-webui/open-webui/blob/main/README.md">官方
+README</a>说明自托管、Ollama 和兼容 API 模型；核验 HEAD
+<code>f8e9e6cef585</code>。Docker
+示例把应用数据挂载到卷中，实际数据和模型流向以部署设置为准。其<a
+href="https://github.com/open-webui/open-webui/blob/main/LICENSE">许可</a>要求保留品牌，不能直接当成标准
+MIT；单独选择模型也不证明多代理会自动交接。</p>
+<div class="sourceCode" id="cb17"><pre
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/open-webui/open-webui.git</span></code></pre></div>
+<p><strong>试跑动作：</strong>
+按官方安装指引启动并连接模型，把样题加入知识内容后提问。<strong>通过条件：</strong>
+能分辨选用的模型及引用依据；断线恢复、远端协作另测。<strong>状态：</strong>
+官方文档可见，未实测。</p>
+<h3 id="18-llamaindex文档检索开发工具包">18.
+LlamaIndex：文档检索开发工具包</h3>
+<p><strong>机制示意：</strong>
+<code>资料加载 → 索引 → 检索 → 模型生成 → 引用核验</code>。</p>
+<p><a
+href="https://github.com/run-llama/llama_index/blob/main/README.md">官方
+README</a>介绍文档索引、检索和 Agent 应用，并分别列出 OpenAI 与 Ollama
+集成包。核验 HEAD
+<code>abf5e30743f8</code>。框架需开发接入，不自带完成本样题的桌面工作台；是否外发、索引及输出位置取决于代码配置。追踪与恢复需另选组件并验证。</p>
+<div class="sourceCode" id="cb18"><pre
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/run-llama/llama_index.git</span></code></pre></div>
+<p><strong>试跑动作：</strong> 按 README
+建立向量索引示例，替换为统一样题文件。<strong>通过条件：</strong>
+检索内容包括原文并显示模型使用的来源；需自行实现最终课程交付。<strong>状态：</strong>
+官方文档可见，未实测。</p>
+<h3 id="19-storm有来源的研究文章">19. STORM：有来源的研究文章</h3>
 <p><code>主题 → 多角度生成研究问题 → 查询资料 → 汇总结构 → 引用文章</code></p>
 <p><a
 href="https://github.com/stanford-oval/storm">README</a>说明研究并生成带引用文章；模型与检索
 API 的选择决定调用位置及成本。精确 SHA
 未取得；跨模型路由及恢复未知。</p>
-<div class="sourceCode" id="cb8"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/stanford-oval/storm.git <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> storm <span class="kw">&amp;&amp;</span> <span class="ex">python3</span> <span class="at">-m</span> pip install <span class="at">-r</span> requirements.txt</span></code></pre></div>
+<div class="sourceCode" id="cb19"><pre
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/stanford-oval/storm.git <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> storm <span class="kw">&amp;&amp;</span> <span class="ex">python3</span> <span class="at">-m</span> pip install <span class="at">-r</span> requirements.txt</span></code></pre></div>
 <p>按 README 配置所需 API
 与示例程序，对同一主题生成文章；逐条检查源链接支持度。<strong>状态：文档可见，未实测。</strong></p>
+<h3 id="20-activepieces应用集成工作流">20.
+Activepieces：应用集成工作流</h3>
+<p><strong>机制示意：</strong>
+<code>触发任务 → 接入来源 → AI 处理 → 人工检查 → 写入目标</code>。</p>
+<p><a
+href="https://github.com/activepieces/activepieces/blob/main/README.md">官方
+README</a>描述 AI pieces、可视化流程和第三方集成。核验 HEAD
+<code>33e195969a6b</code>；社区版为 MIT，企业功能使用<a
+href="https://github.com/activepieces/activepieces/blob/main/packages/ee/LICENSE">单独许可</a>。各模型是否能连接本地服务、输入及产物如何存储、流程退回/恢复均须按所用
+piece 和部署核查。</p>
+<div class="sourceCode" id="cb20"><pre
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/activepieces/activepieces.git</span></code></pre></div>
+<p><strong>试跑动作：</strong> 按 README
+部署后，建立手动触发、样题处理与保存节点。<strong>通过条件：</strong>
+可检查一次执行和输出内容，并核对来源；故障恢复需另测。<strong>状态：</strong>
+官方文档可见，未实测。</p>
 <h2 id="本机试验及三条路径">本机试验及三条路径</h2>
 <p>本机发现 Ollama 与已安装模型 <code>qwen3:4b</code>，对虚构的三条
 A/B/C 样本请求生成结论，非流式调用 <code>/api/generate</code> 等待 90
@@ -458,209 +644,4 @@ A/B/C 样本请求生成结论，非流式调用 <code>/api/generate</code> 等�
 <p>最值得移植的是<strong>可追溯任务卡与人工退回节点</strong>：每步保存输入版本、模型、来源、输出、状态、错误、任务
 ID；重新执行时按输入版本和任务 ID
 防止重复写入。它是设计建议；只有故障注入并核对产物后才能说明系统具备可靠恢复。</p>
-<h2 id="补充-12-项完整候选及综合顺序">补充 12
-项：完整候选及综合顺序</h2>
-<p>以下 12
-项用于承接知识库、研究、教学链路中的一个或多个步骤。它们中的通用编排框架需要自行搭建业务流程；根据官方文档能够判断其潜在用途，但<strong>不能由此认定它们已完整实现统一样题、跨模型交接或故障恢复</strong>。本节为追加核查；项目代码和依赖没有执行，界面截图未取得。分数沿用前面的研究者判断，以业务适配
-40%、本地和远端协同 30%、追踪和恢复 20%、维护和许可 10%
-粗排，供选择下一步实测。粗略判分依据：业务 30
-分以上需对研究、知识或课程有较直接支持，20
-多分表示通用工具需自行搭建；协同 20
-分以上需官方资料显示可接入本地及远端或通用兼容端点，10
-多分表示依赖额外集成；追踪恢复 15
-分以上需官方说明持久执行与人工暂停，8—14
-分主要是流程或运行可见，较低分表示尚未核到；维护许可按已核到的许可、版本和维护信息初判。<strong>分数是证据不足时保守估计，不是实测分，也不是严格可复现
-benchmark。</strong></p>
-<p>20 项综合顺序与四维初筛分数见文首总表。</p>
-<p>同分按研究者对样题业务直接性的判断排序，非
-Stars。项目只能因可证明存在相关环节而入选；上表不改变各条证据状态。</p>
-<h3 id="9-bisheng知识库与任务编排">9. Bisheng：知识库与任务编排</h3>
-<p><strong>机制示意：</strong>
-<code>导入资料 → 知识空间 → 规划任务 → 子 Agent 分工 → 汇总检查</code>。</p>
-<p><a
-href="https://github.com/dataelement/bisheng/blob/main/README.md">官方
-README</a>描述知识空间、任务规划与子 Agent
-并行、工作流和平台模型管理；提供<a
-href="https://github.com/dataelement/bisheng/blob/main/docs/images/readme/knowledge-space.png">知识空间界面图</a>，这是仓库展示图而非本机截图。核验
-HEAD
-<code>9c013fe4622d</code>，Apache-2.0。平台自托管；推理随配置的模型端点变化，混用本机/云端是否可按任务自动路由尚待核查。存储、断点续跑及任务交接需验证。</p>
-<div class="sourceCode" id="cb10"><pre
-class="sourceCode sh"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/dataelement/bisheng.git</span></code></pre></div>
-<p><strong>试跑动作：</strong> 按 README
-部署和配置后，导入统一样题，建立知识空间并发起研究任务；检查任务列表、各子任务产出和出处。<strong>通过条件：</strong>
-能定位到三条原始样本并检查各任务状态；故障恢复另测。<strong>状态：</strong>
-官方文档可见，部署和试跑未完成。</p>
-<h3 id="10-dify可视化-rag-与研究流程">10. Dify：可视化 RAG
-与研究流程</h3>
-<p><strong>机制示意：</strong>
-<code>材料输入 → 文档解析 → 检索 → 模型节点 → 报告与审核</code>。</p>
-<p><a href="https://github.com/langgenius/dify/blob/main/README.md">官方
-README</a>列出
-Workflow、RAG、模型管理和可观察性，并说明自托管和兼容模型提供商。核验
-HEAD <code>1e17da8bd1b4</code>；其许可证基于 Apache 2.0
-但有附加条件，商业用途需阅读<a
-href="https://github.com/langgenius/dify/blob/main/LICENSE">原许可证</a>。本机平台可以连接自托管或云模型；原始数据存储位置、是否外发和检查点行为取决于部署与配置。</p>
-<div class="sourceCode" id="cb11"><pre
-class="sourceCode sh"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/langgenius/dify.git</span></code></pre></div>
-<p><strong>试跑动作：</strong> 按 README 配置 Docker
-和模型，上传样题，连接检索与回答节点。<strong>通过条件：</strong>
-在运行结果查看每步状态，报告指出原文来源并能人工对照；失败重跑和避免重复执行需另测。<strong>状态：</strong>
-官方文档可见，未实测。</p>
-<h3 id="11-surfsense本地资料与研究助手">11.
-SurfSense：本地资料与研究助手</h3>
-<p><strong>机制示意：</strong>
-<code>导入本机资料 → 本地索引 → 本地或远端模型 → 检索/编辑 → 研究笔记</code>。</p>
-<p><a
-href="https://github.com/MODSetter/SurfSense/blob/main/README.md">官方
-README</a>描述桌面应用、本地索引以及可选本地或远端模型；外部网页检索和远端推理是否外发取决于设置。核验
-HEAD <code>5d9e1294f59d</code>，README 标示
-Apache-2.0。自动多代理交接、持久执行和原始文件副本位置待核。</p>
-<div class="sourceCode" id="cb12"><pre
-class="sourceCode sh"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/MODSetter/SurfSense.git</span></code></pre></div>
-<p><strong>试跑动作：</strong> 根据 README 选择桌面版安装，将样题加入
-Sources，要求引用原始句子生成结论。<strong>通过条件：</strong>
-在本地索引中找到各条来源、能从回答回到材料；恢复另测。<strong>状态：</strong>
-官方文档可见，未安装或实测。</p>
-<h3 id="12-langflow图形化智能体编排">12. Langflow：图形化智能体编排</h3>
-<p><strong>机制示意：</strong>
-<code>资料组件 → 检索组件 → 多 Agent 工作流 → 输出组件</code>。</p>
-<p><a
-href="https://github.com/langflow-ai/langflow/blob/main/README.md">官方
-README</a>描述可视化工作流、多智能体编排与检索，并列出自托管方式。核验
-HEAD <code>cd11f7127294</code>，README 标示
-MIT。它是开发平台，模型既可由自托管端点提供，也可由所选供应商提供；具体组件兼容、本地/远端交接、存储与恢复待按部署核验。</p>
-<div class="sourceCode" id="cb13"><pre
-class="sourceCode sh"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/langflow-ai/langflow.git</span></code></pre></div>
-<p><strong>试跑动作：</strong> 按 README
-启动后，搭建“导入资料—检索—生成结论”图并输入样题。<strong>通过条件：</strong>
-看到节点执行过程，能追踪回答使用的材料；跨模型与中断恢复需另测。<strong>状态：</strong>
-文档可见，未实测。</p>
-<h3 id="13-onyx多来源知识检索">13. Onyx：多来源知识检索</h3>
-<p><strong>机制示意：</strong>
-<code>知识连接器 → 索引及权限 → 检索代理 → 文档依据 → 回答</code>。</p>
-<p><a
-href="https://github.com/onyx-dot-app/onyx/blob/main/README.md">官方
-README</a>介绍多来源索引、Agentic RAG、定制代理，以及
-Ollama、vLLM、OpenAI 等可选模型。核验 HEAD
-<code>16f0473d8496</code>；README 标示
-MIT，具体发行包仍应查许可。自托管时推理不一定本地，取决于所选模型；索引及原始资料持久化、异常恢复需实测。</p>
-<div class="sourceCode" id="cb14"><pre
-class="sourceCode sh"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/onyx-dot-app/onyx.git</span></code></pre></div>
-<p><strong>试跑动作：</strong> 完成 README
-的自托管设置后导入样题，问出两条发现。<strong>通过条件：</strong>
-能打开原始文档、核对回答和权限；多智能体交接与故障恢复未测。<strong>状态：</strong>
-官方文档可见，未实测。</p>
-<h3 id="14-lightrag知识图谱辅助检索">14. LightRAG：知识图谱辅助检索</h3>
-<p><strong>机制示意：</strong>
-<code>文档 → 实体与关系抽取 → 图索引 → 检索 → 原文引用</code>。</p>
-<p><a href="https://github.com/HKUDS/LightRAG/blob/main/README.md">官方
-README</a>描述知识图检索、WebUI、引用功能，以及 Langfuse 追踪集成。核验
-HEAD
-<code>25f5dcaeeb34</code>。文档说明可配置本地存储及模型，也可使用远程模型；原文数据、图数据库和模型流向依配置而变。安装前注意
-README 对默认网络监听和认证设置的说明。恢复和任务去重未实测。</p>
-<div class="sourceCode" id="cb15"><pre
-class="sourceCode sh"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/HKUDS/LightRAG.git</span></code></pre></div>
-<p><strong>试跑动作：</strong> 按 README
-配置模型并部署，将样题插入索引后查询。<strong>通过条件：</strong>
-返回信息可回溯到原始材料，图中关系不应被误认为已验证因果。<strong>状态：</strong>
-官方文档可见，未实测。</p>
-<h3 id="15-n8n自动化串联与人工审批">15. n8n：自动化串联与人工审批</h3>
-<p><strong>机制示意：</strong>
-<code>手动或定时触发 → 资料获取 → 模型处理 → 人工审批 → 保存产物</code>。</p>
-<p><a href="https://github.com/n8n-io/n8n/blob/master/README.md">官方
-README</a>说明可视化流程、自托管、模型接入和人工审批；核验 HEAD
-<code>62f9362faa80</code>。<a
-href="https://github.com/n8n-io/n8n/blob/master/LICENSE.md">许可</a>为
-Sustainable Use License 等公平代码许可，不应简单称作 OSI
-开源。连接本地端点或远端模型取决于节点和部署；执行历史存储及失败后重跑的重复副作用需具体测试。</p>
-<div class="sourceCode" id="cb16"><pre
-class="sourceCode sh"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/n8n-io/n8n.git</span></code></pre></div>
-<p><strong>试跑动作：</strong>
-启动实例后按样题搭建手动触发、模型处理和审核节点。<strong>通过条件：</strong>
-可以看到一次执行及人工审批状态；模拟重试并确认无重复写入是独立验收项。<strong>状态：</strong>
-官方文档可见，未实测。</p>
-<h3 id="16-langgraph持久执行与人工中断底座">16.
-LangGraph：持久执行与人工中断底座</h3>
-<p><strong>机制示意：</strong>
-<code>研究状态 → 代理节点 → 检查点 → 人工暂停/反馈 → 恢复节点</code>。</p>
-<p><a
-href="https://github.com/langchain-ai/langgraph/blob/main/README.md">官方
-README</a>和<a
-href="https://docs.langchain.com/oss/python/langgraph/durable-execution">持久执行文档</a>描述状态、checkpoint
-和人工介入。核验 HEAD <code>288f4046d72b</code>，README 标示
-MIT。它是框架不是现成研究客户端；模型和存储均由集成及 checkpointer
-决定。<a
-href="https://github.com/langchain-ai/docs/blob/main/src/oss/langgraph/functional-api.mdx">官方函数式
-API 文档</a>提醒恢复受序列化、确定性与幂等性影响，不能仅靠 checkpoint
-宣称无重复。</p>
-<div class="sourceCode" id="cb17"><pre
-class="sourceCode sh"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/langchain-ai/langgraph.git</span></code></pre></div>
-<p><strong>试跑动作：</strong>
-参照官方示例实现两个节点与人工中断，将样题保存为状态，恢复后写出结论。<strong>通过条件：</strong>
-复核恢复前状态、标识和已完成副作用；需自行编程。<strong>状态：</strong>
-文档可见，未实测。</p>
-<h3 id="17-flowise可视化代理流程">17. Flowise：可视化代理流程</h3>
-<p><strong>机制示意：</strong>
-<code>输入资料 → 配置模型与工具 → 流程节点 → 结果检查</code>。</p>
-<p><a
-href="https://github.com/FlowiseAI/Flowise/blob/main/README.md">官方
-README</a>介绍图形化 Agent 构建及 Docker；仓库提供<a
-href="https://github.com/FlowiseAI/Flowise/blob/main/images/flowise_agentflow.gif">官方流程演示动图</a>，不是本机截图。核验
-HEAD
-<code>9291856d1ea4</code>。模型供应商、数据持久化和断点恢复取决于部署及具体节点，须逐项验证；README
-标示 Apache 2.0，亦须查看适用组件许可。</p>
-<div class="sourceCode" id="cb18"><pre
-class="sourceCode sh"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/FlowiseAI/Flowise.git</span></code></pre></div>
-<p><strong>试跑动作：</strong> 按 README
-启动后建立材料检索与回答流程，用样题生成带出处的结论。<strong>通过条件：</strong>
-可观察流程各步骤并回到原文；自动选模型与恢复尚待验证。<strong>状态：</strong>
-官方资料可见，未实测。</p>
-<h3 id="18-open-webui模型与知识的本地入口">18. Open
-WebUI：模型与知识的本地入口</h3>
-<p><strong>机制示意：</strong>
-<code>浏览器工作区 → 选本地 Ollama 或远端 API → 知识问答 → 检查回答</code>。</p>
-<p><a
-href="https://github.com/open-webui/open-webui/blob/main/README.md">官方
-README</a>说明自托管、Ollama 和兼容 API 模型；核验 HEAD
-<code>f8e9e6cef585</code>。Docker
-示例把应用数据挂载到卷中，实际数据和模型流向以部署设置为准。其<a
-href="https://github.com/open-webui/open-webui/blob/main/LICENSE">许可</a>要求保留品牌，不能直接当成标准
-MIT；单独选择模型也不证明多代理会自动交接。</p>
-<div class="sourceCode" id="cb19"><pre
-class="sourceCode sh"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/open-webui/open-webui.git</span></code></pre></div>
-<p><strong>试跑动作：</strong>
-按官方安装指引启动并连接模型，把样题加入知识内容后提问。<strong>通过条件：</strong>
-能分辨选用的模型及引用依据；断线恢复、远端协作另测。<strong>状态：</strong>
-官方文档可见，未实测。</p>
-<h3 id="19-llamaindex文档检索开发工具包">19.
-LlamaIndex：文档检索开发工具包</h3>
-<p><strong>机制示意：</strong>
-<code>资料加载 → 索引 → 检索 → 模型生成 → 引用核验</code>。</p>
-<p><a
-href="https://github.com/run-llama/llama_index/blob/main/README.md">官方
-README</a>介绍文档索引、检索和 Agent 应用，并分别列出 OpenAI 与 Ollama
-集成包。核验 HEAD
-<code>abf5e30743f8</code>。框架需开发接入，不自带完成本样题的桌面工作台；是否外发、索引及输出位置取决于代码配置。追踪与恢复需另选组件并验证。</p>
-<div class="sourceCode" id="cb20"><pre
-class="sourceCode sh"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/run-llama/llama_index.git</span></code></pre></div>
-<p><strong>试跑动作：</strong> 按 README
-建立向量索引示例，替换为统一样题文件。<strong>通过条件：</strong>
-检索内容包括原文并显示模型使用的来源；需自行实现最终课程交付。<strong>状态：</strong>
-官方文档可见，未实测。</p>
-<h3 id="20-activepieces应用集成工作流">20.
-Activepieces：应用集成工作流</h3>
-<p><strong>机制示意：</strong>
-<code>触发任务 → 接入来源 → AI 处理 → 人工检查 → 写入目标</code>。</p>
-<p><a
-href="https://github.com/activepieces/activepieces/blob/main/README.md">官方
-README</a>描述 AI pieces、可视化流程和第三方集成。核验 HEAD
-<code>33e195969a6b</code>；社区版为 MIT，企业功能使用<a
-href="https://github.com/activepieces/activepieces/blob/main/packages/ee/LICENSE">单独许可</a>。各模型是否能连接本地服务、输入及产物如何存储、流程退回/恢复均须按所用
-piece 和部署核查。</p>
-<div class="sourceCode" id="cb21"><pre
-class="sourceCode sh"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/activepieces/activepieces.git</span></code></pre></div>
-<p><strong>试跑动作：</strong> 按 README
-部署后，建立手动触发、样题处理与保存节点。<strong>通过条件：</strong>
-可检查一次执行和输出内容，并核对来源；故障恢复需另测。<strong>状态：</strong>
-官方文档可见，未实测。</p>
 </article></div></main><footer><div class="wrap"><div><b>研习室</b><p>从证据出发，让知识成为行动。</p></div><a href="index.html">返回首页 ↑</a></div></footer></body></html>
